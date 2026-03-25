@@ -1,0 +1,372 @@
+/* ─── Variables ─────────────────────────────────────────────────────────────── */
+
+:root {
+  --primary-color: #F3F4EC;
+  --secondary-color: #6C6E71;
+  --forest-green: #292D33;
+  --charcoal: #202020;
+  --sunset: #D4491B;
+  --main-font: "indivisible", sans-serif;
+  --support-font: "turnip", serif;
+}
+
+/* ─── Reset & Base ──────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--primary-color);
+}
+
+h2, p {
+  margin: 0;
+}
+
+/* ─── Destinations Section ──────────────────────────────────────────────────── */
+
+.destinations {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* Mobile: < 1024px */
+@media (max-width: 1023px) {
+  .destinations {
+    padding: 8px 14px 16px 14px;
+    background-color: #ffffff;
+  }
+}
+
+/* ─── Slick Overrides ───────────────────────────────────────────────────────── */
+
+.slick-slider .more-info {
+  display: block !important;
+}
+
+.slick-dots {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: flex !important;
+  justify-content: center;
+  gap: 6px;
+}
+
+.slick-dots li {
+  display: flex;
+  height: 8px;
+  width: 8px;
+  transition: width 0.25s ease;
+}
+
+.slick-dots li button {
+  font-size: 0;
+  border: none;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border-radius: 50%;
+  background-color: #DAD9D8;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.slick-dots li.slick-active {
+  width: 28px;
+}
+
+.slick-dots li.slick-active button {
+  background-color: var(--sunset);
+  border-radius: 20px;
+}
+
+/* ─── Slide Card ────────────────────────────────────────────────────────────── */
+
+.more-info {
+  background-color: var(--primary-color);
+}
+
+/* Mobile card style */
+@media (max-width: 1023px) {
+  .more-info {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #ddddd5;
+    margin: 0 4px;
+  }
+}
+
+/* Desktop: side-by-side */
+@media (min-width: 1024px) {
+  .more-info {
+    display: flex !important;
+    flex-wrap: nowrap;
+  }
+
+  .more-info:nth-of-type(even) .more-info--media {
+    order: 2;
+  }
+
+  .more-info:nth-of-type(even) .more-info--content {
+    order: 1;
+  }
+}
+
+/* ─── Media (Image) ─────────────────────────────────────────────────────────── */
+
+.more-info--media {
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Mobile: full width, 362px tall */
+@media (max-width: 1023px) {
+  .more-info--media {
+    width: 100%;
+    height: 362px;
+  }
+}
+
+/* Tablet: 1024px–1279px — fluid 50%, height scales with viewport */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .more-info--media {
+    flex: 0 0 50%;
+    height: clamp(420px, 44vw, 560px);
+  }
+}
+
+/* Large tablet: 1280px–1439px — still fluid, taller */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .more-info--media {
+    flex: 0 0 50%;
+    height: clamp(560px, 44vw, 640px);
+  }
+}
+
+/* Full desktop: 1440px+ — exact Figma spec */
+@media (min-width: 1440px) {
+  .more-info--media {
+    width: 720px;
+    height: 640px;
+  }
+}
+
+.more-info--media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ─── Content ───────────────────────────────────────────────────────────────── */
+
+.more-info--content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mobile */
+@media (max-width: 1023px) {
+  .more-info--content {
+    padding: 28px 10px;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+/* Tablet: 1024px–1279px — tighter padding, content fills remaining space */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .more-info--content {
+    flex: 1;
+    padding: 0 40px 0 48px;
+    justify-content: center;
+  }
+}
+
+/* Large tablet: 1280px–1439px */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .more-info--content {
+    flex: 1;
+    padding: 0 55px 0 72px;
+    justify-content: center;
+  }
+}
+
+/* Full desktop: 1440px — exact Figma spec */
+@media (min-width: 1440px) {
+  .more-info--content {
+    flex: 1;
+    padding: 0 70px 0 100px;
+    justify-content: center;
+  }
+}
+
+/* ─── Text container — controls natural line breaks ─────────────────────────── */
+
+/* Mobile: fixed 317px (your spec) */
+.more-info--text {
+  width: 317px;
+}
+
+/* Tablet: fill available space so text doesn't overflow or feel cramped */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .more-info--text {
+    width: 100%;
+  }
+}
+
+/* Large tablet */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .more-info--text {
+    width: 480px;
+  }
+}
+
+/* Full desktop: exact Figma spec */
+@media (min-width: 1440px) {
+  .more-info--text {
+    width: 535px;
+  }
+}
+
+/* ─── Eyebrow (country label) ───────────────────────────────────────────────── */
+
+.subheading {
+  font-family: var(--main-font);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--sunset);
+  margin: 0;
+}
+
+/* Scale down slightly on smaller desktops */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .subheading {
+    font-size: 16px;
+  }
+}
+
+/* ─── Destination Headline ──────────────────────────────────────────────────── */
+
+.more-info--content h2 {
+  font-family: var(--main-font);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--forest-green);
+  margin-top: 8px;
+}
+
+/* Tablet: scale font fluidly between 32px and 50px */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .more-info--content h2 {
+    font-size: clamp(32px, 3vw, 42px);
+    margin-top: 8px;
+  }
+}
+
+/* Large tablet */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .more-info--content h2 {
+    font-size: 44px;
+    margin-top: 10px;
+  }
+}
+
+/* Full desktop */
+@media (min-width: 1440px) {
+  .more-info--content h2 {
+    font-size: 50px;
+    margin-top: 10px;
+  }
+}
+
+/* ─── Body Copy ─────────────────────────────────────────────────────────────── */
+
+.body {
+  font-family: var(--support-font);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--secondary-color);
+  margin-top: 12px;
+}
+
+/* Tablet */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .body {
+    font-size: 16px;
+    margin-top: 14px;
+  }
+}
+
+/* Large tablet */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .body {
+    font-size: 18px;
+    margin-top: 16px;
+  }
+}
+
+/* Full desktop */
+@media (min-width: 1440px) {
+  .body {
+    font-size: 20px;
+    margin-top: 16px;
+  }
+}
+
+/* ─── CTA Button ────────────────────────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 280px;
+  height: 46px;
+  flex-shrink: 0;
+  margin-top: 28px;
+  padding: 0;
+  background-color: var(--forest-green);
+  color: var(--primary-color);
+  border-radius: 100px;
+  font-family: var(--main-font);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+  opacity: 0.8;
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tablet */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .btn {
+    margin-top: 28px;
+  }
+}
+
+/* Full desktop */
+@media (min-width: 1440px) {
+  .btn {
+    margin-top: 40px;
+  }
+}
